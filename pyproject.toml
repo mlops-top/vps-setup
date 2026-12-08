@@ -9,10 +9,10 @@
 
 [dependency-groups]
   dev = [
-    "ansible-lint==26.10.1",
-    "molecule==26.11.0",
+    "ansible-lint==26.11.1",
+    "molecule==26.11.1",
     "molecule-plugins[docker]==26.11.0",
-    "prek==0.5.11",
+    "prek==0.5.12",
   ]
 
 [tool.uv]
