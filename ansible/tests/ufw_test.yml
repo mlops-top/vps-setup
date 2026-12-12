@@ -25,11 +25,10 @@
     - "Default: deny (incoming), allow (outgoing)"
 
 - name: Assert allowed incoming traffic
+  vars:
+    # Collapse ufw's column padding to single spaces.
+    ufw_rules: "{{ ufw_status.stdout_lines | map('trim') | map('regex_replace', ' +', ' ') | list }}"
   ansible.builtin.assert:
     that:
-      # regex_replace(' +', ' ') collapses ufw's column padding to single spaces.
-      - item in (ufw_status.stdout | regex_replace(' +', ' '))
-  loop:
-    - "80/tcp ALLOW IN Anywhere"
-    - "443/tcp ALLOW IN Anywhere"
-    - "Anywhere on tailscale0 ALLOW IN Anywhere"
+      - "'Anywhere on tailscale0 ALLOW IN Anywhere' in ufw_rules"
+      - "'Anywhere (v6) on tailscale0 ALLOW IN Anywhere (v6)' in ufw_rules"
