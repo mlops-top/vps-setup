@@ -15,15 +15,6 @@
     default: allow
     direction: outgoing
 
-- name: Allow specific ports
-  community.general.ufw:
-    rule: allow
-    port: "{{ item }}"
-    proto: tcp
-  loop:
-    - 80
-    - 443
-
 - name: Allow incoming traffic on the tailscale interface
   # Explicitly allow the tailnet so reachability doesn't depend on tailscale's own iptables rules.
   community.general.ufw:
